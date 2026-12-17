@@ -1,0 +1,343 @@
+[gd_scene format=3 uid="uid://84ki2gdq7t3k"]
+
+[ext_resource type="Script" uid="uid://dlhc4fiiv1hep" path="res://scenes/levels/audio_manager.gd" id="audiomgr"]
+[ext_resource type="PackedScene" path="res://scenes/base/base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/grid/grid_cell.tscn" id="cell"]
+[ext_resource type="PackedScene" path="res://scenes/ui/deploy_panel.tscn" id="deploy"]
+[ext_resource type="Script" uid="uid://cy1f5chk778hc" path="res://scenes/levels/economy_manager.gd" id="economy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="end"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="Script" uid="uid://drc4p181xcwfb" path="res://scenes/levels/level_01.gd" id="level"]
+[ext_resource type="Script" uid="uid://b2smrluybwsfr" path="res://scenes/levels/merge_manager.gd" id="mergemgr"]
+[ext_resource type="Script" uid="uid://cw7v8nw5eiaet" path="res://scenes/levels/placement_manager.gd" id="placemgr"]
+[ext_resource type="AudioStream" uid="uid://c3qx36ys0vr50" path="res://audio/defeat.wav" id="snd_defeat"]
+[ext_resource type="AudioStream" uid="uid://bg407llrxsfwr" path="res://audio/hit.wav" id="snd_hit"]
+[ext_resource type="AudioStream" uid="uid://btt8ud04fiuot" path="res://audio/kill.wav" id="snd_kill"]
+[ext_resource type="AudioStream" uid="uid://ddhf0je50bfsc" path="res://audio/merge.wav" id="snd_merge"]
+[ext_resource type="AudioStream" uid="uid://bngwkpd3av3cr" path="res://audio/place.wav" id="snd_place"]
+[ext_resource type="AudioStream" uid="uid://j3rskx67p1ro" path="res://audio/sell.wav" id="snd_sell"]
+[ext_resource type="AudioStream" uid="uid://cdkmqjmu88bmm" path="res://audio/shoot.wav" id="snd_shoot"]
+[ext_resource type="AudioStream" uid="uid://dhuref6pcu80q" path="res://audio/victory.wav" id="snd_victory"]
+[ext_resource type="AudioStream" uid="uid://rkk3i7tr672m" path="res://audio/wave.wav" id="snd_wave"]
+[ext_resource type="Resource" path="res://data/units/basic_tower.tres" id="tower"]
+[ext_resource type="Script" uid="uid://bmngooivtp4jk" path="res://data/unit_data.gd" id="unitdata"]
+[ext_resource type="Resource" path="res://data/waves/wave_01.tres" id="w1"]
+[ext_resource type="Resource" path="res://data/waves/wave_02.tres" id="w2"]
+[ext_resource type="Resource" path="res://data/waves/wave_03.tres" id="w3"]
+[ext_resource type="Resource" path="res://data/units/wall.tres" id="wall"]
+[ext_resource type="Script" uid="uid://b7rjgcbhjw8b5" path="res://data/wave_data.gd" id="wavedata"]
+[ext_resource type="Script" uid="uid://liviwdicp4cb" path="res://scenes/levels/wave_manager.gd" id="wavemgr"]
+
+[sub_resource type="Curve2D" id="Curve2D_1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 160, 0, 0, 0, 0, 416, 160, 0, 0, 0, 0, 416, 416, 0, 0, 0, 0, 800, 416, 0, 0, 0, 0, 800, 160, 0, 0, 0, 0, 1120, 160)
+}
+point_count = 6
+
+[node name="Level01" type="Node2D" unique_id=872328302]
+script = ExtResource("level")
+
+[node name="Background" type="ColorRect" parent="." unique_id=133177040]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.22, 0.32, 0.2, 1)
+
+[node name="PathLine" type="Line2D" parent="." unique_id=1640118184]
+width = 52.0
+default_color = Color(0.5, 0.42, 0.3, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="GridCells" type="Node2D" parent="." unique_id=1772304487]
+
+[node name="Cell_32_224" parent="GridCells" unique_id=2014398625 instance=ExtResource("cell")]
+position = Vector2(32, 224)
+
+[node name="Cell_32_96" parent="GridCells" unique_id=660825537 instance=ExtResource("cell")]
+position = Vector2(32, 96)
+
+[node name="Cell_96_224" parent="GridCells" unique_id=1863016712 instance=ExtResource("cell")]
+position = Vector2(96, 224)
+
+[node name="Cell_96_96" parent="GridCells" unique_id=1473173183 instance=ExtResource("cell")]
+position = Vector2(96, 96)
+
+[node name="Cell_160_224" parent="GridCells" unique_id=152054849 instance=ExtResource("cell")]
+position = Vector2(160, 224)
+
+[node name="Cell_160_96" parent="GridCells" unique_id=1839962183 instance=ExtResource("cell")]
+position = Vector2(160, 96)
+
+[node name="Cell_224_224" parent="GridCells" unique_id=825010685 instance=ExtResource("cell")]
+position = Vector2(224, 224)
+
+[node name="Cell_224_96" parent="GridCells" unique_id=1425816596 instance=ExtResource("cell")]
+position = Vector2(224, 96)
+
+[node name="Cell_288_224" parent="GridCells" unique_id=1800989629 instance=ExtResource("cell")]
+position = Vector2(288, 224)
+
+[node name="Cell_288_96" parent="GridCells" unique_id=222754302 instance=ExtResource("cell")]
+position = Vector2(288, 96)
+
+[node name="Cell_352_224" parent="GridCells" unique_id=1773009944 instance=ExtResource("cell")]
+position = Vector2(352, 224)
+
+[node name="Cell_352_96" parent="GridCells" unique_id=912985085 instance=ExtResource("cell")]
+position = Vector2(352, 96)
+
+[node name="Cell_480_160" parent="GridCells" unique_id=1542790148 instance=ExtResource("cell")]
+position = Vector2(480, 160)
+
+[node name="Cell_416_96" parent="GridCells" unique_id=2026086278 instance=ExtResource("cell")]
+position = Vector2(416, 96)
+
+[node name="Cell_480_224" parent="GridCells" unique_id=1087029913 instance=ExtResource("cell")]
+position = Vector2(480, 224)
+
+[node name="Cell_480_288" parent="GridCells" unique_id=84399749 instance=ExtResource("cell")]
+position = Vector2(480, 288)
+
+[node name="Cell_352_288" parent="GridCells" unique_id=970153689 instance=ExtResource("cell")]
+position = Vector2(352, 288)
+
+[node name="Cell_480_352" parent="GridCells" unique_id=1013991900 instance=ExtResource("cell")]
+position = Vector2(480, 352)
+
+[node name="Cell_352_352" parent="GridCells" unique_id=881348857 instance=ExtResource("cell")]
+position = Vector2(352, 352)
+
+[node name="Cell_352_416" parent="GridCells" unique_id=1922215734 instance=ExtResource("cell")]
+position = Vector2(352, 416)
+
+[node name="Cell_416_480" parent="GridCells" unique_id=1933094566 instance=ExtResource("cell")]
+position = Vector2(416, 480)
+
+[node name="Cell_480_480" parent="GridCells" unique_id=1371460084 instance=ExtResource("cell")]
+position = Vector2(480, 480)
+
+[node name="Cell_544_480" parent="GridCells" unique_id=1206128468 instance=ExtResource("cell")]
+position = Vector2(544, 480)
+
+[node name="Cell_544_352" parent="GridCells" unique_id=631226367 instance=ExtResource("cell")]
+position = Vector2(544, 352)
+
+[node name="Cell_608_480" parent="GridCells" unique_id=1605831356 instance=ExtResource("cell")]
+position = Vector2(608, 480)
+
+[node name="Cell_608_352" parent="GridCells" unique_id=1511248619 instance=ExtResource("cell")]
+position = Vector2(608, 352)
+
+[node name="Cell_672_480" parent="GridCells" unique_id=1122454265 instance=ExtResource("cell")]
+position = Vector2(672, 480)
+
+[node name="Cell_672_352" parent="GridCells" unique_id=993502778 instance=ExtResource("cell")]
+position = Vector2(672, 352)
+
+[node name="Cell_736_480" parent="GridCells" unique_id=561304398 instance=ExtResource("cell")]
+position = Vector2(736, 480)
+
+[node name="Cell_736_352" parent="GridCells" unique_id=582157528 instance=ExtResource("cell")]
+position = Vector2(736, 352)
+
+[node name="Cell_864_416" parent="GridCells" unique_id=21552096 instance=ExtResource("cell")]
+position = Vector2(864, 416)
+
+[node name="Cell_800_480" parent="GridCells" unique_id=2032513526 instance=ExtResource("cell")]
+position = Vector2(800, 480)
+
+[node name="Cell_864_352" parent="GridCells" unique_id=1174126335 instance=ExtResource("cell")]
+position = Vector2(864, 352)
+
+[node name="Cell_864_288" parent="GridCells" unique_id=684257926 instance=ExtResource("cell")]
+position = Vector2(864, 288)
+
+[node name="Cell_736_288" parent="GridCells" unique_id=1865479463 instance=ExtResource("cell")]
+position = Vector2(736, 288)
+
+[node name="Cell_864_224" parent="GridCells" unique_id=1900492178 instance=ExtResource("cell")]
+position = Vector2(864, 224)
+
+[node name="Cell_736_224" parent="GridCells" unique_id=205750643 instance=ExtResource("cell")]
+position = Vector2(736, 224)
+
+[node name="Cell_736_160" parent="GridCells" unique_id=599104461 instance=ExtResource("cell")]
+position = Vector2(736, 160)
+
+[node name="Cell_800_96" parent="GridCells" unique_id=1712294374 instance=ExtResource("cell")]
+position = Vector2(800, 96)
+
+[node name="Cell_864_96" parent="GridCells" unique_id=1494884212 instance=ExtResource("cell")]
+position = Vector2(864, 96)
+
+[node name="Cell_928_224" parent="GridCells" unique_id=2089878220 instance=ExtResource("cell")]
+position = Vector2(928, 224)
+
+[node name="Cell_928_96" parent="GridCells" unique_id=630799033 instance=ExtResource("cell")]
+position = Vector2(928, 96)
+
+[node name="Cell_992_224" parent="GridCells" unique_id=2128762486 instance=ExtResource("cell")]
+position = Vector2(992, 224)
+
+[node name="Cell_992_96" parent="GridCells" unique_id=1930469716 instance=ExtResource("cell")]
+position = Vector2(992, 96)
+
+[node name="Cell_1056_224" parent="GridCells" unique_id=139961459 instance=ExtResource("cell")]
+position = Vector2(1056, 224)
+
+[node name="Cell_1056_96" parent="GridCells" unique_id=439140519 instance=ExtResource("cell")]
+position = Vector2(1056, 96)
+
+[node name="Cell_1120_224" parent="GridCells" unique_id=1821949559 instance=ExtResource("cell")]
+position = Vector2(1120, 224)
+
+[node name="Cell_1120_96" parent="GridCells" unique_id=357607283 instance=ExtResource("cell")]
+position = Vector2(1120, 96)
+
+[node name="PathCell_32_160" parent="GridCells" unique_id=2045944662 instance=ExtResource("cell")]
+position = Vector2(32, 160)
+zone = 1
+
+[node name="PathCell_96_160" parent="GridCells" unique_id=1872754532 instance=ExtResource("cell")]
+position = Vector2(96, 160)
+zone = 1
+
+[node name="PathCell_160_160" parent="GridCells" unique_id=1231758292 instance=ExtResource("cell")]
+position = Vector2(160, 160)
+zone = 1
+
+[node name="PathCell_224_160" parent="GridCells" unique_id=706125673 instance=ExtResource("cell")]
+position = Vector2(224, 160)
+zone = 1
+
+[node name="PathCell_288_160" parent="GridCells" unique_id=881424697 instance=ExtResource("cell")]
+position = Vector2(288, 160)
+zone = 1
+
+[node name="PathCell_352_160" parent="GridCells" unique_id=196401814 instance=ExtResource("cell")]
+position = Vector2(352, 160)
+zone = 1
+
+[node name="PathCell_416_160" parent="GridCells" unique_id=1119701018 instance=ExtResource("cell")]
+position = Vector2(416, 160)
+zone = 1
+
+[node name="PathCell_416_224" parent="GridCells" unique_id=973906509 instance=ExtResource("cell")]
+position = Vector2(416, 224)
+zone = 1
+
+[node name="PathCell_416_288" parent="GridCells" unique_id=2011096533 instance=ExtResource("cell")]
+position = Vector2(416, 288)
+zone = 1
+
+[node name="PathCell_416_352" parent="GridCells" unique_id=259991101 instance=ExtResource("cell")]
+position = Vector2(416, 352)
+zone = 1
+
+[node name="PathCell_416_416" parent="GridCells" unique_id=821503777 instance=ExtResource("cell")]
+position = Vector2(416, 416)
+zone = 1
+
+[node name="PathCell_480_416" parent="GridCells" unique_id=320915306 instance=ExtResource("cell")]
+position = Vector2(480, 416)
+zone = 1
+
+[node name="PathCell_544_416" parent="GridCells" unique_id=1625596944 instance=ExtResource("cell")]
+position = Vector2(544, 416)
+zone = 1
+
+[node name="PathCell_608_416" parent="GridCells" unique_id=424728376 instance=ExtResource("cell")]
+position = Vector2(608, 416)
+zone = 1
+
+[node name="PathCell_672_416" parent="GridCells" unique_id=417344257 instance=ExtResource("cell")]
+position = Vector2(672, 416)
+zone = 1
+
+[node name="PathCell_736_416" parent="GridCells" unique_id=262091681 instance=ExtResource("cell")]
+position = Vector2(736, 416)
+zone = 1
+
+[node name="PathCell_800_416" parent="GridCells" unique_id=1738100362 instance=ExtResource("cell")]
+position = Vector2(800, 416)
+zone = 1
+
+[node name="PathCell_800_352" parent="GridCells" unique_id=481922580 instance=ExtResource("cell")]
+position = Vector2(800, 352)
+zone = 1
+
+[node name="PathCell_800_288" parent="GridCells" unique_id=987429334 instance=ExtResource("cell")]
+position = Vector2(800, 288)
+zone = 1
+
+[node name="PathCell_800_224" parent="GridCells" unique_id=27665537 instance=ExtResource("cell")]
+position = Vector2(800, 224)
+zone = 1
+
+[node name="PathCell_800_160" parent="GridCells" unique_id=797058902 instance=ExtResource("cell")]
+position = Vector2(800, 160)
+zone = 1
+
+[node name="PathCell_864_160" parent="GridCells" unique_id=924297031 instance=ExtResource("cell")]
+position = Vector2(864, 160)
+zone = 1
+
+[node name="PathCell_928_160" parent="GridCells" unique_id=1403865090 instance=ExtResource("cell")]
+position = Vector2(928, 160)
+zone = 1
+
+[node name="PathCell_992_160" parent="GridCells" unique_id=436537052 instance=ExtResource("cell")]
+position = Vector2(992, 160)
+zone = 1
+
+[node name="PathCell_1056_160" parent="GridCells" unique_id=1524339617 instance=ExtResource("cell")]
+position = Vector2(1056, 160)
+zone = 1
+
+[node name="EnemyPath" type="Path2D" parent="." unique_id=507075148]
+curve = SubResource("Curve2D_1")
+
+[node name="Units" type="Node2D" parent="." unique_id=1378335770]
+
+[node name="Base" parent="." unique_id=1988021840 instance=ExtResource("base")]
+position = Vector2(1120, 160)
+
+[node name="EconomyManager" type="Node" parent="." unique_id=1922622504]
+script = ExtResource("economy")
+
+[node name="WaveManager" type="Node" parent="." unique_id=1672607367 node_paths=PackedStringArray("path")]
+script = ExtResource("wavemgr")
+path = NodePath("../EnemyPath")
+waves = Array[ExtResource("wavedata")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])
+
+[node name="PlacementManager" type="Node" parent="." unique_id=568338150 node_paths=PackedStringArray("grid_cells", "units_parent", "economy")]
+script = ExtResource("placemgr")
+grid_cells = NodePath("../GridCells")
+units_parent = NodePath("../Units")
+economy = NodePath("../EconomyManager")
+
+[node name="MergeManager" type="Node" parent="." unique_id=543511400 node_paths=PackedStringArray("grid_cells", "placement")]
+script = ExtResource("mergemgr")
+grid_cells = NodePath("../GridCells")
+placement = NodePath("../PlacementManager")
+
+[node name="AudioManager" type="Node" parent="." unique_id=1945382847]
+script = ExtResource("audiomgr")
+shoot = ExtResource("snd_shoot")
+place = ExtResource("snd_place")
+merge = ExtResource("snd_merge")
+sell = ExtResource("snd_sell")
+enemy_killed = ExtResource("snd_kill")
+base_hit = ExtResource("snd_hit")
+wave_start = ExtResource("snd_wave")
+victory = ExtResource("snd_victory")
+defeat = ExtResource("snd_defeat")
+
+[node name="HUD" parent="." unique_id=567527439 instance=ExtResource("hud")]
+
+[node name="DeployPanel" parent="." unique_id=762775169 instance=ExtResource("deploy")]
+available_units = Array[ExtResource("unitdata")]([ExtResource("tower"), ExtResource("wall")])
+
+[node name="EndScreen" parent="." unique_id=1164796142 instance=ExtResource("end")]

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WaveData" format=3 uid="uid://bf37gj07a8400"]
+
+[ext_resource type="Script" uid="uid://b7rjgcbhjw8b5" path="res://data/wave_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cnl1smfree41o" path="res://data/spawn_group.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/basic_enemy.tres" id="3"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("2")
+enemy_data = ExtResource("3")
+count = 8
+
+[resource]
+script = ExtResource("1")
+groups = Array[ExtResource("2")]([SubResource("Resource_0")])

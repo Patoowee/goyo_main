@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://data/unit_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Wall Lv2"
+damage = 0
+attack_range = 100.0
+attack_interval = 1.0
+cost = 60
+placement_zone = 1
+tint = Color(0.95, 0.75, 0.3, 1)
+blocker_hp = 250
+max_blocked = 3

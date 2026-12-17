@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://data/unit_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Tower Lv2"
+damage = 60
+attack_range = 180.0
+attack_interval = 0.5
+cost = 100
+placement_zone = 0
+tint = Color(1, 0.85, 0.25, 1)
